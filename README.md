@@ -32,3 +32,4 @@ escritos de memoria, sin poder probarlos. Si el login falla, revisa ahí primero
 Si el certificado del portal no lo acepta el sistema, hay que fijar ese certificado
 en lugar de desactivar la validación TLS.
 # QvaNauta
+# QvaNauta
