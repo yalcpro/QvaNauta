@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QvaNauta</string>
+
+    <!-- Principal -->
+    <string name="disconnected">Desconectado</string>
+    <string name="connecting">Conectando…</string>
+    <string name="connected_as">Conectado: %1$s</string>
+    <string name="elapsed_fmt">Transcurrido: %1$s</string>
+    <string name="remaining_fmt">Restante: %1$s</string>
+    <string name="accounts">Cuentas</string>
+    <string name="add_account">Añadir cuenta</string>
+    <string name="accounts_hint">Toca una cuenta para conectarte. Mantén pulsado para editar o eliminar.</string>
+    <string name="logout">Cerrar sesión</string>
+    <string name="settings">Ajustes</string>
+    <string name="overlay_hint">Toca aquí para conceder el permiso de ventana flotante</string>
+
+    <!-- Cuentas -->
+    <string name="alias_hint">Nombre (opcional)</string>
+    <string name="user_hint">usuario@nauta.com.cu</string>
+    <string name="pass_hint">Contraseña</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="edit">Editar</string>
+    <string name="delete">Eliminar</string>
+    <string name="confirm_delete">¿Eliminar la cuenta «%1$s»?</string>
+
+    <!-- Ajustes -->
+    <string name="settings_floating">Botón flotante</string>
+    <string name="setting_timer">Temporizador</string>
+    <string name="setting_timer_desc">Muestra el tiempo transcurrido y el restante sobre otras apps.</string>
+    <string name="setting_logout">Botón de salir</string>
+    <string name="setting_logout_desc">Añade un botón para cerrar sesión al botón flotante.</string>
+    <string name="setting_speed">Medidor de velocidad</string>
+    <string name="setting_speed_desc">Muestra la velocidad de descarga y subida en KB/s o MB/s.</string>
+    <string name="settings_floating_tip">Para ocultar el botón flotante, arrástralo hasta la parte inferior central de la pantalla. Reaparece en la próxima sesión.</string>
+    <string name="permission_needed">Falta el permiso para mostrar sobre otras apps.</string>
+    <string name="grant_permission">Conceder</string>
+    <string name="back">Volver</string>
+
+    <!-- Servicio / notificación / botón flotante -->
+    <string name="channel_name">Sesión activa</string>
+    <string name="notif_working">Trabajando…</string>
+    <string name="notif_connected">Conectado: %1$s</string>
+    <string name="notif_connected_remaining">Conectado: %1$s · Restan %2$s</string>
+    <string name="action_logout">Cerrar sesión</string>
+    <string name="overlay_logout">Salir</string>
+    <string name="overlay_remaining">Restan %1$s</string>
+    <string name="overlay_speed">↓ %1$s  ↑ %2$s</string>
+    <string name="msg_logged_out">Sesión cerrada</string>
+    <string name="msg_wifi_lost">Sin Wi-Fi durante 15 s: sesión detenida</string>
+    <string name="msg_overlay_hidden">Botón flotante oculto hasta la próxima sesión</string>
+
+    <!-- Widget -->
+    <string name="widget_description">Una tarjeta de cuenta Wi-Fi: un toque inicia sesión</string>
+    <string name="widget_tap">Toca para conectar</string>
+    <string name="widget_active">Conectado</string>
+    <string name="widget_missing">Cuenta no disponible</string>
+    <string name="widget_config_title">Cuenta del widget</string>
+    <string name="widget_config_no_accounts">Añade primero una cuenta en la app</string>
+
+    <!-- Errores -->
+    <string name="err_generic">Ocurrió un error</string>
+    <string name="err_already_active">Ya hay una sesión activa. Ciérrala primero.</string>
+    <string name="err_account_missing">Cuenta no encontrada</string>
+    <string name="err_fields">Escribe usuario y contraseña</string>
+    <string name="err_logout_stopping">No se pudo cerrar sesión (%1$s). El contador se detendrá en 3 s.</string>
+</resources>
