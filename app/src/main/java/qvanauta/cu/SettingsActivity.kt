@@ -19,6 +19,7 @@ class SettingsActivity : AppCompatActivity() {
         findViewById<View>(R.id.btn_permission).setOnClickListener { Prefs.requestOverlayPermission(this) }
 
         bind(R.id.sw_timer, Prefs.floatingTimer(this)) { Prefs.setFloatingTimer(this, it) }
+        bind(R.id.sw_remaining, Prefs.floatingRemaining(this)) { Prefs.setFloatingRemaining(this, it) }
         bind(R.id.sw_logout, Prefs.floatingLogout(this)) { Prefs.setFloatingLogout(this, it) }
         bind(R.id.sw_speed, Prefs.floatingSpeed(this)) { Prefs.setFloatingSpeed(this, it) }
     }

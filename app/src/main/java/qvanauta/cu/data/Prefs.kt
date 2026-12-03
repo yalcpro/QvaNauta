@@ -13,9 +13,13 @@ object Prefs {
         c.applicationContext.getSharedPreferences("qvanauta_settings", Context.MODE_PRIVATE)
 
     // ---- Ajustes del botón flotante ----
-    /** Temporizador: tiempo transcurrido y restante. Activado por defecto. */
+    /** Tiempo transcurrido en el botón flotante. Activado por defecto. */
     fun floatingTimer(c: Context) = sp(c).getBoolean("floating_timer", true)
     fun setFloatingTimer(c: Context, v: Boolean) = sp(c).edit().putBoolean("floating_timer", v).apply()
+
+    /** Tiempo restante en el botón flotante, independiente del transcurrido. Activado por defecto. */
+    fun floatingRemaining(c: Context) = sp(c).getBoolean("floating_remaining", true)
+    fun setFloatingRemaining(c: Context, v: Boolean) = sp(c).edit().putBoolean("floating_remaining", v).apply()
 
     /** Botón "Salir" dentro del botón flotante. Apagado por defecto. */
     fun floatingLogout(c: Context) = sp(c).getBoolean("floating_logout", false)
@@ -78,7 +82,8 @@ object Prefs {
     // ---- Permiso de superposición (para el botón flotante) ----
     fun canDrawOverlay(c: Context) = Settings.canDrawOverlays(c)
 
-    fun anyFloatingEnabled(c: Context) = floatingTimer(c) || floatingLogout(c) || floatingSpeed(c)
+    fun anyFloatingEnabled(c: Context) =
+        floatingTimer(c) || floatingRemaining(c) || floatingLogout(c) || floatingSpeed(c)
 
     fun needsOverlayPermission(c: Context) = anyFloatingEnabled(c) && !canDrawOverlay(c)
 

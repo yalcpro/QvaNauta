@@ -12,6 +12,7 @@
     <string name="add_account">Añadir cuenta</string>
     <string name="accounts_hint">Toca una cuenta para conectarte. Mantén pulsado para editar o eliminar.</string>
     <string name="logout">Cerrar sesión</string>
+    <string name="refresh_remaining">Actualizar tiempo restante</string>
     <string name="settings">Ajustes</string>
     <string name="overlay_hint">Toca aquí para conceder el permiso de ventana flotante</string>
 
@@ -27,8 +28,10 @@
 
     <!-- Ajustes -->
     <string name="settings_floating">Botón flotante</string>
-    <string name="setting_timer">Temporizador</string>
-    <string name="setting_timer_desc">Muestra el tiempo transcurrido y el restante sobre otras apps.</string>
+    <string name="setting_timer">Tiempo transcurrido</string>
+    <string name="setting_timer_desc">Muestra cuánto llevas conectado sobre otras apps.</string>
+    <string name="setting_remaining">Tiempo restante</string>
+    <string name="setting_remaining_desc">Muestra el tiempo que te queda según el portal.</string>
     <string name="setting_logout">Botón de salir</string>
     <string name="setting_logout_desc">Añade un botón para cerrar sesión al botón flotante.</string>
     <string name="setting_speed">Medidor de velocidad</string>
@@ -44,10 +47,12 @@
     <string name="notif_connected">Conectado: %1$s</string>
     <string name="notif_connected_remaining">Conectado: %1$s · Restan %2$s</string>
     <string name="action_logout">Cerrar sesión</string>
+    <string name="action_refresh">Actualizar</string>
     <string name="overlay_logout">Salir</string>
     <string name="overlay_remaining">Restan %1$s</string>
     <string name="overlay_speed">↓ %1$s  ↑ %2$s</string>
     <string name="msg_logged_out">Sesión cerrada</string>
+    <string name="msg_remaining_updated">Tiempo restante actualizado: %1$s</string>
     <string name="msg_wifi_lost">Sin Wi-Fi durante 15 s: sesión detenida</string>
     <string name="msg_overlay_hidden">Botón flotante oculto hasta la próxima sesión</string>
 
@@ -56,6 +61,11 @@
     <string name="widget_tap">Toca para conectar</string>
     <string name="widget_active">Conectado</string>
     <string name="widget_missing">Cuenta no disponible</string>
+    <string name="widget_remaining_title">Tiempo restante</string>
+    <string name="widget_remaining_description">Tiempo restante de la sesión, con botón para actualizarlo</string>
+    <string name="widget_no_session">Sin sesión activa</string>
+    <string name="widget_refresh_desc">Actualizar tiempo restante</string>
+    <string name="remaining_unknown">--:--:--</string>
     <string name="widget_config_title">Cuenta del widget</string>
     <string name="widget_config_no_accounts">Añade primero una cuenta en la app</string>
 
@@ -64,5 +74,7 @@
     <string name="err_already_active">Ya hay una sesión activa. Ciérrala primero.</string>
     <string name="err_account_missing">Cuenta no encontrada</string>
     <string name="err_fields">Escribe usuario y contraseña</string>
+    <string name="err_remaining">No se pudo actualizar el tiempo restante: %1$s</string>
+    <string name="err_remaining_format">El portal no devolvió el tiempo restante en un formato reconocido</string>
     <string name="err_logout_stopping">No se pudo cerrar sesión (%1$s). El contador se detendrá en 3 s.</string>
 </resources>

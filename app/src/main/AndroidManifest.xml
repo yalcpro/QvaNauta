@@ -55,6 +55,18 @@
                 android:resource="@xml/accounts_widget_info" />
         </receiver>
 
+        <!-- Widget de tiempo restante con botón de actualizar -->
+        <receiver
+            android:name=".widget.RemainingWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/remaining_widget_info" />
+        </receiver>
+
         <!-- Elegir la cuenta al colocar el widget -->
         <activity
             android:name=".widget.WidgetConfigActivity"

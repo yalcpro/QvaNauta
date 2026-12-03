@@ -40,6 +40,7 @@ import qvanauta.cu.data.formatSeconds
 import qvanauta.cu.data.formatSpeed
 import qvanauta.cu.net.NautaClient
 import qvanauta.cu.widget.AccountsWidgetProvider
+import qvanauta.cu.widget.RemainingWidgetProvider
 import java.util.concurrent.Executors
 import kotlin.math.abs
 
@@ -56,6 +57,7 @@ class SessionService : Service() {
         const val ACTION_LOGIN = "qvanauta.cu.action.LOGIN"
         const val ACTION_LOGOUT = "qvanauta.cu.action.LOGOUT"
         const val ACTION_RESUME = "qvanauta.cu.action.RESUME"
+        const val ACTION_REFRESH = "qvanauta.cu.action.REFRESH"
         const val EXTRA_ACCOUNT_ID = "account_id"
         const val ACTION_STATE_CHANGED = "qvanauta.cu.action.STATE_CHANGED"
 
@@ -146,6 +148,14 @@ class SessionService : Service() {
                 io.execute { doLogin(id) }
             }
             ACTION_LOGOUT -> io.execute { doLogout() }
+            ACTION_REFRESH -> {
+                if (existing != null) {
+                    main.post { showSession(existing) }
+                    io.execute { refreshRemaining() }
+                } else {
+                    finishSession()
+                }
+            }
             ACTION_RESUME -> {
                 if (existing != null) {
                     main.post { showSession(existing) }
@@ -236,9 +246,40 @@ class SessionService : Service() {
         try {
             val secs = NautaClient.remainingSeconds(this, s) ?: return
             Prefs.saveRemaining(this, secs, System.currentTimeMillis())
-            main.post { updateNotification() }
+            main.post {
+                updateNotification()
+                refreshWidgets()
+            }
         } catch (_: Exception) {
             // Sin dato nuevo: se sigue contando con el último conocido.
+        }
+    }
+
+    /**
+     * Actualización pedida por el usuario: consulta el tiempo restante real al portal
+     * (mientras se navega el portal lo recarga) y avisa del resultado.
+     */
+    private fun refreshRemaining() {
+        val s = Prefs.loadSession(this)
+        if (s == null) {
+            main.post { finishSession() }
+            return
+        }
+        val message = try {
+            val secs = NautaClient.remainingSeconds(this, s)
+            if (secs == null) {
+                getString(R.string.err_remaining_format)
+            } else {
+                Prefs.saveRemaining(this, secs, System.currentTimeMillis())
+                getString(R.string.msg_remaining_updated, formatSeconds(secs))
+            }
+        } catch (e: Exception) {
+            getString(R.string.err_remaining, e.message ?: "")
+        }
+        main.post {
+            Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+            updateNotification()
+            notifyStateChanged()
         }
     }
 
@@ -264,7 +305,12 @@ class SessionService : Service() {
 
     private fun notifyStateChanged() {
         sendBroadcast(Intent(ACTION_STATE_CHANGED).setPackage(packageName))
+        refreshWidgets()
+    }
+
+    private fun refreshWidgets() {
         AccountsWidgetProvider.refresh(this)
+        RemainingWidgetProvider.refresh(this)
     }
 
     // ------------------------------------------------------------ vigilancia del Wi-Fi
@@ -312,9 +358,13 @@ class SessionService : Service() {
 
     private fun applyOverlay(s: Session) {
         val showTimer = Prefs.floatingTimer(this)
+        val showRemaining = Prefs.floatingRemaining(this)
         val showLogout = Prefs.floatingLogout(this)
         val showSpeed = Prefs.floatingSpeed(this)
-        if (overlayDismissed || (!showTimer && !showLogout && !showSpeed) || !Prefs.canDrawOverlay(this)) {
+        if (overlayDismissed ||
+            (!showTimer && !showRemaining && !showLogout && !showSpeed) ||
+            !Prefs.canDrawOverlay(this)
+        ) {
             removeOverlay()
             return
         }
@@ -322,13 +372,12 @@ class SessionService : Service() {
 
         val now = System.currentTimeMillis()
         timerView?.visibility = if (showTimer) View.VISIBLE else View.GONE
-        if (showTimer) {
-            timerView?.text = formatElapsed(now - s.startMillis)
-            val rem = s.remainingNow(now)
-            remainingView?.visibility = if (rem != null) View.VISIBLE else View.GONE
-            if (rem != null) remainingView?.text = getString(R.string.overlay_remaining, formatSeconds(rem))
-        } else {
-            remainingView?.visibility = View.GONE
+        if (showTimer) timerView?.text = formatElapsed(now - s.startMillis)
+        remainingView?.visibility = if (showRemaining) View.VISIBLE else View.GONE
+        if (showRemaining) {
+            // Si el portal aún no informó el tiempo restante se muestra un guion.
+            val rem = s.remainingNow(now)?.let { formatSeconds(it) } ?: "--:--:--"
+            remainingView?.text = getString(R.string.overlay_remaining, rem)
         }
         logoutView?.visibility = if (showLogout) View.VISIBLE else View.GONE
         speedView?.visibility = if (showSpeed) View.VISIBLE else View.GONE
@@ -549,6 +598,10 @@ class SessionService : Service() {
             this, 1, Intent(this, SessionService::class.java).setAction(ACTION_LOGOUT),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
+        val refresh = PendingIntent.getService(
+            this, 2, Intent(this, SessionService::class.java).setAction(ACTION_REFRESH),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
         val b = NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_nauta)
             .setContentTitle(getString(R.string.app_name))
@@ -559,6 +612,7 @@ class SessionService : Service() {
         if (session != null) {
             b.setUsesChronometer(true)
                 .setWhen(session.startMillis)
+                .addAction(0, getString(R.string.action_refresh), refresh)
                 .addAction(0, getString(R.string.action_logout), logout)
         }
         return b.build()

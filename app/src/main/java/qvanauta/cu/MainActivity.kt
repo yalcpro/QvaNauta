@@ -39,6 +39,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvRemaining: TextView
     private lateinit var tvOverlayHint: TextView
     private lateinit var btnLogout: MaterialButton
+    private lateinit var btnRefresh: MaterialButton
 
     private val ui = Handler(Looper.getMainLooper())
 
@@ -63,6 +64,7 @@ class MainActivity : AppCompatActivity() {
         tvRemaining = findViewById(R.id.tv_remaining)
         tvOverlayHint = findViewById(R.id.tv_overlay_hint)
         btnLogout = findViewById(R.id.btn_logout)
+        btnRefresh = findViewById(R.id.btn_refresh)
 
         adapter = AccountAdapter(onClick = ::connect, onLongClick = ::showOptions)
         findViewById<RecyclerView>(R.id.rv_accounts).apply {
@@ -75,6 +77,7 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
         btnLogout.setOnClickListener { SessionService.start(this, SessionService.ACTION_LOGOUT) }
+        btnRefresh.setOnClickListener { SessionService.start(this, SessionService.ACTION_REFRESH) }
         tvOverlayHint.setOnClickListener { Prefs.requestOverlayPermission(this) }
 
         if (Build.VERSION.SDK_INT >= 33 &&
@@ -114,11 +117,13 @@ class MainActivity : AppCompatActivity() {
             tvStatus.text = getString(R.string.connected_as, s.username)
             tvTimer.visibility = View.VISIBLE
             btnLogout.visibility = View.VISIBLE
+            btnRefresh.visibility = View.VISIBLE
         } else {
             tvStatus.setText(R.string.disconnected)
             tvTimer.visibility = View.GONE
             tvRemaining.visibility = View.GONE
             btnLogout.visibility = View.GONE
+            btnRefresh.visibility = View.GONE
         }
         tvOverlayHint.visibility = if (Prefs.needsOverlayPermission(this)) View.VISIBLE else View.GONE
         renderTimer()
